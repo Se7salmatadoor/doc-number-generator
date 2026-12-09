@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Document Number Generator</title>
+<meta name="description" content="Generate construction document numbers in the conventional Project-Originator-Discipline-Type-Sequence-Revision format. Works offline, Arabic and English.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="brand">
+    <span class="mark" aria-hidden="true">HoH</span>
+    <div class="brand-text">
+      <h1 data-i18n="appTitle">Document Number Generator</h1>
+      <p data-i18n="appSubtitle">Project · Originator · Discipline · Type · Sequence · Revision</p>
+    </div>
+  </div>
+  <div class="lang-switch" role="group" aria-label="Language / اللغة">
+    <button id="lang-en" class="lang-btn is-active" type="button" lang="en">English</button>
+    <button id="lang-ar" class="lang-btn" type="button" lang="ar">العربية</button>
+  </div>
+</header>
+
+<main class="layout">
+  <section class="card form-card" aria-labelledby="form-title">
+    <h2 id="form-title" class="card-title" data-i18n="formTitle">Build the number</h2>
+
+    <div class="field">
+      <label for="project" data-i18n="labelProject">Project code</label>
+      <input id="project" type="text" inputmode="latin" autocomplete="off" spellcheck="false" maxlength="8" value="PH1" dir="ltr" placeholder="PH1">
+      <p class="hint" data-i18n="hintProject">2–8 letters or digits. For example PH1.</p>
+      <p class="field-error" id="error-project" hidden></p>
+    </div>
+
+    <div class="field">
+      <label for="originator" data-i18n="labelOriginator">Originator</label>
+      <input id="originator" type="text" inputmode="latin" autocomplete="off" spellcheck="false" maxlength="8" value="UECC" dir="ltr" placeholder="UECC">
+      <p class="hint" data-i18n="hintOriginator">The company or team that issues the document. For example UECC.</p>
+      <p class="field-error" id="error-originator" hidden></p>
+    </div>
+
+    <div class="row">
+      <div class="field">
+        <label for="discipline" data-i18n="labelDiscipline">Discipline</label>
+        <select id="discipline"></select>
+      </div>
+      <div class="field">
+        <label for="type" data-i18n="labelType">Document type</label>
+        <select id="type"></select>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="field">
+        <label for="sequence" data-i18n="labelSequence">Sequence</label>
+        <input id="sequence" type="number" min="1" max="9999" step="1" value="1" dir="ltr">
+        <p class="hint" data-i18n="hintSequence">1 to 9999. Shown as four digits.</p>
+        <p class="field-error" id="error-sequence" hidden></p>
+      </div>
+      <div class="field">
+        <label for="revision" data-i18n="labelRevision">Revision</label>
+        <input id="revision" type="number" min="0" max="99" step="1" value="0" dir="ltr">
+        <p class="hint" data-i18n="hintRevision">0 to 99. Shown as R00, R01, R02…</p>
+        <p class="field-error" id="error-revision" hidden></p>
+      </div>
+    </div>
+
+    <label class="check">
+      <input id="auto-increment" type="checkbox" checked>
+      <span data-i18n="autoIncrement">Raise the sequence by one after each number</span>
+    </label>
+
+    <button id="generate" class="btn btn-primary" type="button" data-i18n="generate">Generate number</button>
+  </section>
+
+  <div class="side">
+    <section class="card output-card" aria-labelledby="output-title">
+      <div class="card-head">
+        <h2 id="output-title" class="card-title" data-i18n="outputTitle">Generated document number</h2>
+        <button id="copy-output" class="btn btn-gold" type="button" data-i18n="copy">Copy</button>
+      </div>
+      <output id="output" class="number" dir="ltr" aria-live="polite">—</output>
+      <ul id="segments" class="segments" aria-label="Segments"></ul>
+      <p id="output-hint" class="hint" data-i18n="outputHint">Press Generate to build the number and see each segment explained.</p>
+    </section>
+
+    <section class="card history-card" aria-labelledby="history-title">
+      <div class="card-head">
+        <h2 id="history-title" class="card-title" data-i18n="historyTitle">Numbers from this session</h2>
+        <button id="clear-history" class="btn btn-ghost" type="button" data-i18n="clear">Clear</button>
+      </div>
+      <p id="history-empty" class="hint" data-i18n="historyEmpty">Nothing yet. Each number you generate is listed here.</p>
+      <ol id="history" class="history"></ol>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <p data-i18n="footer">Everything runs in your browser. No server, no account, no data leaves the page.</p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
